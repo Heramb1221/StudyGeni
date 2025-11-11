@@ -1,7 +1,7 @@
 import cloudinary from "../config/cloud.js";
 import File from "../model/file.model.js";
 import mongoose from "mongoose";
-import streamifier from "streamifier"; // npm install streamifier
+import streamifier from "streamifier";
 import path from "path";
 
 export const addFile = async (req, res) => {
