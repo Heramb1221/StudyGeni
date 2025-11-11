@@ -17,7 +17,7 @@ export const getFileSummary = async (req, res) => {
       return res.status(404).json({ success: false, message: "File not found" });
     }
 
-    const model = genAI.getGenerativeModel({ model: "gemini--flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
     let summary = "No summary generated.";
     let usedDescription = false;
 
