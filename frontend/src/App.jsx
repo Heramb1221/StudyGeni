@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Upload, FileText, Brain, LogOut, User, Menu, X, GraduationCap, Sparkles, ChevronRight, Download, Award, Check } from 'lucide-react';
+import { Upload, FileText, Brain, LogOut, User, Menu, X, GraduationCap, Sparkles, ChevronRight, Download, Award, Check } from 'lucide-react';
 import './App.css';
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000/api';
