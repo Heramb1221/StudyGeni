@@ -9,23 +9,29 @@ const app = express();
 
 connectDB();
 
-// CORS Configuration for Production
-const allowedOrigins = [
-    'http://localhost:3000',
-    'http://localhost:3001',
-    'https://study-geni-gamma.vercel.app/',
-    'https://study-geni-gamma-*.vercel.app'
-];
-
 app.use(cors({
     origin: function (origin, callback) {
-        // Allow requests with no origin (mobile apps, Postman, etc.)
         if (!origin) return callback(null, true);
         
-        if (allowedOrigins.indexOf(origin) === -1) {
-            return callback(new Error('CORS not allowed'), false);
+        const allowedOrigins = [
+            'http://localhost:3000',
+            'http://localhost:3001',
+            'https://study-geni-gamma.vercel.app',
+            '/https:\/\/study-geni-gamma-.*\.vercel\.app$/'
+        ];
+        
+        const isAllowed = allowedOrigins.some(allowed => {
+            if (typeof allowed === 'string') return origin === allowed;
+            if (allowed instanceof RegExp) return allowed.test(origin);
+            return false;
+        });
+        
+        if (isAllowed) {
+            callback(null, true);
+        } else {
+            console.log('Blocked origin:', origin);
+            callback(new Error('CORS not allowed'), false);
         }
-        return callback(null, true);
     },
     credentials: true
 }));
