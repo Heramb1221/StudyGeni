@@ -13,7 +13,8 @@ connectDB();
 const allowedOrigins = [
     'http://localhost:3000',
     'http://localhost:3001',
-    'https://your-frontend-app.vercel.app', // Will update this after frontend deployment
+    'https://study-geni-gamma.vercel.app/',
+    'https://study-geni-gamma-*.vercel.app'
 ];
 
 app.use(cors({
